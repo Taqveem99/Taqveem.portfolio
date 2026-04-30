@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frontend Web Developer Portfolio - Advanced Interactive Portfolio">
+    <title>Taqveem.Dev - Frontend Web Developer Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>Portfolio</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-particles" id="loaderParticles"></div>
+        <div class="loader-content">
+            <div class="loader-logo">&lt;Taqveem/&gt;</div>
+            <div class="loader-code-container">
+                <div class="loader-code" id="loaderCode"></div>
+            </div>
+            <div class="loader-progress-container">
+                <div class="loader-progress-label">
+                    <span>INITIALIZING</span>
+                    <span id="loaderPercentage">0%</span>
+                </div>
+                <div class="loader-progress">
+                    <div class="loader-progress-bar" id="loaderProgressBar"></div>
+                </div>
+                <div class="loader-status" id="loaderStatus">Loading assets...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skip to Content Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#hero" class="logo">Taqveem<span>.Dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><button class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Hi, I'm <span class="gradient-text">Taqveem</span></h1>
+                    <div class="typing-text">
+                        <span class="typing-text-content">Building blazing fast web apps</span>
+                    </div>
+                    <p>Frontend Web Developer with 2+ years of experience crafting exceptional digital experiences. Specializing in modern JavaScript frameworks, performance optimization, and creating pixel-perfect interfaces that delight users.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-briefcase"></i> View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-envelope"></i> Get In Touch
+                        </a>
+                        <button class="btn btn-secondary" id="download-resume">
+                            <i class="fas fa-download"></i> Download Resume
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual scale-in">
+                    <div class="cube-container">
+                        <div class="cube-face front"><i class="fas fa-code"></i></div>
+                        <div class="cube-face back"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="cube-face right"><i class="fas fa-palette"></i></div>
+                        <div class="cube-face left"><i class="fas fa-rocket"></i></div>
+                        <div class="cube-face top"><i class="fas fa-database"></i></div>
+                        <div class="cube-face bottom"><i class="fas fa-cloud"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="fade-in">
+            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            <div class="about-content">
+                <div class="about-image slide-in-left">
+                    <!-- REPLACE WITH YOUR IMAGE -->
+                    <img src="./my pic.jpg" alt="Alex Chen - Senior Web Developer">
+                </div>
+                <div class="about-text slide-in-right">
+                    <h3>Frontend Web Developer & UI/UX Designer</h3>
+                    <p>Passionate about creating stunning, user-centric web experiences that blend beautiful design with flawless functionality. As a dedicated frontend developer and UI/UX enthusiast, I transform ideas into pixel-perfect, responsive websites that not only look amazing but perform exceptionally.</p>
+                    
+                    <div class="experience-highlight">
+                        <div class="stat-box">
+                            <span class="stat-number" data-count="2">0</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" data-count="100">0</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" data-count="30">0</span>
+                            <span class="stat-label">Happy Clients</span>
+                        </div>
+                    </div>
+
+                    <p>I specialize in crafting modern, responsive interfaces using cutting-edge frontend technologies. My expertise spans from Figma prototyping to full implementation, ensuring every project delivers an exceptional user experience. I believe in clean code, intuitive design, and creating digital solutions that make a real impact for businesses and users alike.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="fade-in">
+            <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fab fa-js"></i></div>
+                            JavaScript/TypeScript
+                        </div>
+                        <div class="skill-percentage">95%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="95"></div>
+                    </div>
+                </div>
+
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fab fa-figma"></i></div>
+                            Figma
+                        </div>
+                        <div class="skill-percentage">90%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="90"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                            CSS/SASS/Styled Components
+                        </div>
+                        <div class="skill-percentage">92%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="92"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fas fa-pencil-ruler"></i></div>
+                            UI/UX Design
+                        </div>
+                        <div class="skill-percentage">88%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="88"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                            Git/CI/CD
+                        </div>
+                        <div class="skill-percentage">88%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="88"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name">
+                            <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                            HTML5/CSS3
+                        </div>
+                        <div class="skill-percentage">95%</div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="skill-progress-bar" data-skill="95"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="fade-in">
+            <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="vanilla">JavaScript</button>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/e-commerce-website.png" alt="E-Commerce Platform">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                        <p class="project-description">A full-featured e-commerce solution with product catalog, shopping cart, and checkout functionality. Built with modern frontend technologies.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/Taqveem.dev.e-commerce/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/Taqveem.dev.e-commerce" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/Task Manager.png" alt="Task Management App">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Task Management App</h3>
+                        <p class="project-description">A task management application with add, edit, delete functionality and local storage persistence. Clean and intuitive interface.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/Task-Manager/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/Task-Manager" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/Analytics Dashboard.png" alt="Analytics Dashboard">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Analytics Dashboard</h3>
+                        <p class="project-description">Data visualization dashboard with interactive charts, statistics cards, and comprehensive analytics features. Responsive design.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/Analytics-Dashboard/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/Analytics-Dashboard" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/weather website.png" alt="Weather App">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">API</span>
+                                <span class="tech-tag">HTML5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Weather Website</h3>
+                        <p class="project-description">Weather forecasting application with real-time data, location-based weather updates, and beautiful UI with weather animations.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/weather-website/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/weather-website" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/social media.png" alt="Social Media App">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Social Media Platform</h3>
+                        <p class="project-description">Social networking application with post feeds, user profiles, and interactive features. Modern and responsive design.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/Social-media/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/Social-media" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="vanilla">
+                    <div class="project-image">
+                        <img src="./website picture/lerning website.png" alt="Learning Platform">
+                        <div class="project-overlay">
+                            <div class="project-tech">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Learning Website</h3>
+                        <p class="project-description">Educational platform with course listings, learning resources, and interactive content. Clean and user-friendly interface.</p>
+                        <div class="project-links">
+                            <a href="https://taqveem99.github.io/learning-website/" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Taqveem99/learning-website" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="fade-in">
+            <h2 class="section-title">Client <span class="gradient-text">Testimonials</span></h2>
+            <div class="testimonials-container">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"Alex is an exceptional developer who delivered our project on time and exceeded our expectations. His attention to detail and problem-solving skills are outstanding."</p>
+                    <div class="testimonial-author">
+                        <!-- REPLACE WITH CLIENT IMAGE -->
+                        <img src="https://picsum.photos/60/60?random=8" alt="Sarah Johnson" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Working with Alex was a game-changer for our startup. He transformed our ideas into a beautiful, functional application that our users love."</p>
+                    <div class="testimonial-author">
+                        <!-- REPLACE WITH CLIENT IMAGE -->
+                        <img src="https://picsum.photos/60/60?random=9" alt="Michael Chen" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Founder, Innovate Labs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Alex's expertise in modern web technologies and his commitment to best practices made him the perfect choice for our enterprise project."</p>
+                    <div class="testimonial-author">
+                        <!-- REPLACE WITH CLIENT IMAGE -->
+                        <img src="https://picsum.photos/60/60?random=10" alt="Emily Rodriguez" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>CTO, Global Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="fade-in">
+            <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>Taqveemulhaq97@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+92 301 8570942</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Pakistan , pwshawer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error-message">Please enter your name</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message">Please enter a valid email</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                        <span class="error-message">Please enter a subject</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <span class="error-message">Please enter your message (minimum 10 characters)</span>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Send Message</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://github.com/Taqveem99" class="social-link" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/taqveem-ulhaq-1388a925a/" class="social-link" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-link" target="_blank" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="#" class="social-link" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <p class="footer-text">© 2024 Taqveem.Dev . Built with passion and lots of coffee.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i> Message sent successfully!
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

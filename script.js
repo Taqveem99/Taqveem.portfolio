@@ -39,7 +39,17 @@
                 this.cursor = document.querySelector('.cursor');
                 this.mousePos = { x: 0, y: 0 };
                 this.cursorPos = { x: 0, y: 0 };
-                this.init();
+                this.isMobile = window.matchMedia('(max-width: 480px)').matches || 'ontouchstart' in window;
+                
+                if (!this.isMobile) {
+                    this.init();
+                } else {
+                    // Hide cursor on mobile
+                    if (this.cursor) {
+                        this.cursor.style.display = 'none';
+                    }
+                    document.body.style.cursor = 'auto';
+                }
             }
 
             init() {
@@ -92,6 +102,7 @@
                 this.ctx = this.canvas.getContext('2d');
                 this.particles = [];
                 this.mousePos = { x: 0, y: 0 };
+                this.isMobile = window.matchMedia('(max-width: 768px)').matches;
                 this.init();
             }
 
@@ -105,10 +116,16 @@
             resize() {
                 this.canvas.width = window.innerWidth;
                 this.canvas.height = window.innerHeight;
+                this.isMobile = window.matchMedia('(max-width: 768px)').matches;
             }
 
             createParticles() {
-                const particleCount = Math.floor((this.canvas.width * this.canvas.height) / 15000);
+                this.particles = []; // Clear existing particles
+                // Reduce particle count on mobile for better performance
+                const particleCount = this.isMobile 
+                    ? Math.floor((this.canvas.width * this.canvas.height) / 30000) 
+                    : Math.floor((this.canvas.width * this.canvas.height) / 15000);
+                    
                 for (let i = 0; i < particleCount; i++) {
                     this.particles.push({
                         x: Math.random() * this.canvas.width,
@@ -122,26 +139,34 @@
             }
 
             bindEvents() {
-                window.addEventListener('resize', () => this.resize());
-                document.addEventListener('mousemove', (e) => {
-                    this.mousePos.x = e.clientX;
-                    this.mousePos.y = e.clientY;
+                window.addEventListener('resize', () => {
+                    this.resize();
+                    this.createParticles();
                 });
+                
+                if (!this.isMobile) {
+                    document.addEventListener('mousemove', (e) => {
+                        this.mousePos.x = e.clientX;
+                        this.mousePos.y = e.clientY;
+                    });
+                }
             }
 
             animate() {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
                 this.particles.forEach(particle => {
-                    // Mouse interaction
-                    const dx = this.mousePos.x - particle.x;
-                    const dy = this.mousePos.y - particle.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < 100) {
-                        const force = (100 - distance) / 100;
-                        particle.x -= (dx / distance) * force * 2;
-                        particle.y -= (dy / distance) * force * 2;
+                    // Mouse interaction only on desktop
+                    if (!this.isMobile) {
+                        const dx = this.mousePos.x - particle.x;
+                        const dy = this.mousePos.y - particle.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            const force = (100 - distance) / 100;
+                            particle.x -= (dx / distance) * force * 2;
+                            particle.y -= (dy / distance) * force * 2;
+                        }
                     }
 
                     // Update position
@@ -161,18 +186,19 @@
                     this.ctx.fill();
                 });
 
-                // Draw connections
+                // Draw connections (fewer on mobile)
+                const connectionDistance = this.isMobile ? 80 : 120;
                 this.particles.forEach((particle, i) => {
                     this.particles.slice(i + 1).forEach(otherParticle => {
                         const dx = particle.x - otherParticle.x;
                         const dy = particle.y - otherParticle.y;
                         const distance = Math.sqrt(dx * dx + dy * dy);
 
-                        if (distance < 120) {
+                        if (distance < connectionDistance) {
                             this.ctx.beginPath();
                             this.ctx.moveTo(particle.x, particle.y);
                             this.ctx.lineTo(otherParticle.x, otherParticle.y);
-                            this.ctx.strokeStyle = `rgba(0, 212, 255, ${0.2 * (1 - distance / 120)})`;
+                            this.ctx.strokeStyle = `rgba(0, 212, 255, ${0.2 * (1 - distance / connectionDistance)})`;
                             this.ctx.lineWidth = 0.5;
                             this.ctx.stroke();
                         }
@@ -312,12 +338,48 @@
                         
                         // Close mobile menu
                         this.navLinksContainer.classList.remove('active');
+                        
+                        // Update icon
+                        const icon = this.mobileMenuToggle.querySelector('i');
+                        if (icon) {
+                            icon.className = 'fas fa-bars';
+                        }
                     });
                 });
 
                 // Mobile menu toggle
                 this.mobileMenuToggle.addEventListener('click', () => {
                     this.navLinksContainer.classList.toggle('active');
+                    
+                    // Toggle icon
+                    const icon = this.mobileMenuToggle.querySelector('i');
+                    if (this.navLinksContainer.classList.contains('active')) {
+                        icon.className = 'fas fa-times';
+                    } else {
+                        icon.className = 'fas fa-bars';
+                    }
+                });
+
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('nav') && this.navLinksContainer.classList.contains('active')) {
+                        this.navLinksContainer.classList.remove('active');
+                        const icon = this.mobileMenuToggle.querySelector('i');
+                        if (icon) {
+                            icon.className = 'fas fa-bars';
+                        }
+                    }
+                });
+
+                // Close menu on escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.navLinksContainer.classList.contains('active')) {
+                        this.navLinksContainer.classList.remove('active');
+                        const icon = this.mobileMenuToggle.querySelector('i');
+                        if (icon) {
+                            icon.className = 'fas fa-bars';
+                        }
+                    }
                 });
 
                 // Update active link on scroll
@@ -501,6 +563,8 @@
                 this.dots = document.querySelectorAll('.dot');
                 this.currentSlide = 0;
                 this.autoPlayInterval = null;
+                this.touchStartX = 0;
+                this.touchEndX = 0;
                 this.init();
             }
 
@@ -517,6 +581,35 @@
                         this.resetAutoPlay();
                     });
                 });
+
+                // Touch/swipe support for mobile
+                const container = document.querySelector('.testimonials-container');
+                if (container) {
+                    container.addEventListener('touchstart', (e) => {
+                        this.touchStartX = e.changedTouches[0].screenX;
+                    }, { passive: true });
+
+                    container.addEventListener('touchend', (e) => {
+                        this.touchEndX = e.changedTouches[0].screenX;
+                        this.handleSwipe();
+                    }, { passive: true });
+                }
+            }
+
+            handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = this.touchStartX - this.touchEndX;
+
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe left - next slide
+                        this.nextSlide();
+                    } else {
+                        // Swipe right - previous slide
+                        this.prevSlide();
+                    }
+                    this.resetAutoPlay();
+                }
             }
 
             goToSlide(slideIndex) {
@@ -532,6 +625,11 @@
             nextSlide() {
                 const nextSlide = (this.currentSlide + 1) % this.slides.length;
                 this.goToSlide(nextSlide);
+            }
+
+            prevSlide() {
+                const prevSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+                this.goToSlide(prevSlide);
             }
 
             startAutoPlay() {
